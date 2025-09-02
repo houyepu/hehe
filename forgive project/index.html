@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>可以和我和好吗</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: pink;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+        .button-group {
+            margin: 1.5rem 0;
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            align-items: center;
+        }
+        .btn {
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 5px;
+            background: #ff69b4;
+            color: #fff;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-grow {
+            font-size: 2rem;
+            padding: 1.5rem 3rem;
+            transition: all 0.3s;
+        }
+        .btn-grow2 {
+            font-size: 3rem;
+            padding: 2.5rem 5rem;
+            transition: all 0.3s;
+        }
+        .btn-grow3 {
+            font-size: 4rem;
+            padding: 3.5rem 7rem;
+            transition: all 0.3s;
+        }
+        .btn-grow4 {
+            font-size: 5rem;
+            padding: 4.5rem 9rem;
+            transition: all 0.3s;
+        }
+        .btn:hover {
+            background: #e75480;
+        }
+        .btn-blue {
+            background: #2196f3;
+        }
+        .btn-blue:hover {
+            background: #1565c0;
+        }
+        .container {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        h1 {
+            color: #ffffff;
+            font-size: 50px;
+        }
+        .gif {
+            margin: 1.5rem 0;
+        }
+    </style>
+</head>
+<body>
+        <h1>可以和我和好吗 思阳阳</h1>
+        <div class="gif">
+            <!-- Replace the src below with your gif file path or URL -->
+            <img id="mainGif" src="1st.gif" alt="Reconciliation GIF" width="300">
+        </div>
+        <div class="button-group">
+            <button id="forgiveBtn" class="btn">和好</button>
+            <button id="noBtn" class="btn btn-blue">不要</button>
+    <script>
+        let clickCount = 0;
+        document.getElementById('noBtn').onclick = function() {
+            clickCount++;
+            const forgiveBtn = document.getElementById('forgiveBtn');
+            const mainGif = document.getElementById('mainGif');
+            if (clickCount === 1) {
+                forgiveBtn.classList.add('btn-grow');
+                mainGif.src = '2nd.gif';
+                document.getElementById('noBtn').textContent = '求求';
+            } else if (clickCount === 2) {
+                forgiveBtn.classList.remove('btn-grow');
+                forgiveBtn.classList.add('btn-grow2');
+                mainGif.src = '3rdgif.gif';
+                document.getElementById('noBtn').textContent = '给你买小奶茶';
+            } else if (clickCount === 3) {
+                forgiveBtn.classList.remove('btn-grow2');
+                forgiveBtn.classList.add('btn-grow3');
+                mainGif.src = '4thgif.gif';
+                document.getElementById('noBtn').textContent = '给你买小零食';
+            } else if (clickCount === 4) {
+                forgiveBtn.classList.remove('btn-grow3');
+                forgiveBtn.classList.add('btn-grow4');
+                mainGif.src = '5th gif.gif';
+                document.getElementById('noBtn').textContent = '给你一个亲亲';
+            }
+        };
+        document.getElementById('forgiveBtn').onclick = function() {
+            const title = document.querySelector('h1');
+            const mainGif = document.getElementById('mainGif');
+            mainGif.src = '6thgif.gif';
+            title.textContent = '谢谢你，思阳阳！';
+            document.getElementById('forgiveBtn').remove();
+            document.getElementById('noBtn').remove();
+        }
+    </script>
+        </div>
+    
+</body>
+</html>
